@@ -1,0 +1,28 @@
+# Python 暫存（.pyc 會含本機路徑）
+__pycache__/
+*.py[cod]
+
+# 金鑰與環境設定
+.env
+.env.*
+*.key
+*.pem
+
+# 個人設定、報告輸出與證據
+產業追蹤設定.md
+輸出/
+來源證據/
+報告*.md
+報告*.html
+草稿.md
+信件.html
+朗讀稿.txt
+語音_*
+審查_*
+審查紀錄.md
+
+# 備份與系統檔
+*備份*
+*_backup_*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+# 腳本可以打開的網域（含子網域）。只能連 HTTPS。
+# 「可以連線」不等於「可以引用」：能不能引用、算第幾級，一律看 來源白名單_共用.md。
+# 產業加掛名單（產業/*.md）和共用白名單裡寫出來的網址，腳本也會自動放行。
+# 公司官網不在這裡時：先問使用者，他同意後才把網域加進 <資料夾>/允許網站.txt（一行一個）。
+
+# 官方
+twse.com.tw
+tpex.org.tw
+taifex.com.tw
+tdcc.com.tw
+gov.tw
+sec.gov
+
+# 國際通訊社與研調
+reuters.com
+trendforce.com
+trendforce.com.tw
+semi.org
+
+# 國內財經媒體
+cna.com.tw
+money.udn.com
+ctee.com.tw
+cnyes.com
+moneydj.com
+digitimes.com
+digitimes.com.tw
+
+# 背景參考
+wealth.com.tw
+cw.com.tw
+businessweekly.com.tw
+bnext.com.tw
+itri.org.tw
+iii.org.tw
