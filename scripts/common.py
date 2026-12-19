@@ -167,3 +167,12 @@ def append_evidence_index(run_dir: str | Path, entry: dict) -> None:
     idx = evidence_dir(run_dir) / "索引.jsonl"
     with idx.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def network_hint(err: object) -> str:
+    """把連線錯誤翻成白話。macOS 用 python.org 安裝的 Python 常缺憑證。"""
+    msg = str(err)
+    if "CERTIFICATE_VERIFY_FAILED" in msg and sys.platform == "darwin":
+        return ("macOS 的 Python 缺少安全憑證：打開「應用程式」→「Python 3.x」資料夾，"
+                "雙擊「Install Certificates.command」，跑完後再試一次。")
+    return f"連線失敗（{type(err).__name__}）：確認網路正常後再試一次。"

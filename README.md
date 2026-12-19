@@ -13,15 +13,15 @@
 **2. 把下面整段複製，貼給 Claude**
 
 ```text
-請幫我安裝「AI 產業追蹤工具包」1.0.0 版。我不懂程式，請一步一步帶我。
+請幫我安裝「AI 產業追蹤工具包」1.0.1 版。我不懂程式，請一步一步帶我。
 
 下載網址（只用這個固定版本，不要改抓最新版）：
-https://github.com/nathanhuang950903-hub/ai-industry-tracker/archive/refs/tags/v1.0.0.zip
+https://github.com/nathanhuang950903-hub/ai-industry-tracker/archive/refs/tags/v1.0.1.zip
 
 請照順序做：
 1. 下載並解壓縮到暫存資料夾。先讀 README.md、SKILL.md 和 scripts 裡的程式，告訴我它會做什麼、有沒有可疑的地方。
 2. 我同意後，安裝成我的個人 skill，資料夾名稱是 industry-tracker。如果已經有同名資料夾，先改名備份，不要直接覆蓋。
-3. 確認 VERSION 是 1.0.0，再執行 scripts/setup_check.py --online，用白話告訴我結果。
+3. 確認 VERSION 是 1.0.1，再執行 scripts/setup_check.py --online，用白話告訴我結果。
 4. 沒通過就告訴我下一步怎麼做。不要用系統管理員權限，也不要關掉任何安全設定。
 5. 不要叫我把密碼或金鑰貼進對話。
 ```
@@ -37,7 +37,7 @@ https://github.com/nathanhuang950903-hub/ai-industry-tracker/archive/refs/tags/v
 
 ## 安裝後自我檢查
 跟 Claude 說「檢查產業追蹤的環境」。看到這幾項就是裝好了：
-- 工具包版本：1.0.0
+- 工具包版本：1.0.1
 - 檔案：齊全
 - 資料夾：可以寫入，中文正常
 - 結果：可以開始

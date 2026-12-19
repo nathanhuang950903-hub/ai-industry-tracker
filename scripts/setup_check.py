@@ -47,7 +47,8 @@ def check_online() -> str | None:
         with safe_open("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", timeout=30) as r:
             return None if r.status == 200 else f"HTTP {r.status}"
     except Exception as e:  # noqa: BLE001
-        return f"{type(e).__name__}：{e}"
+        from common import network_hint
+        return f"{type(e).__name__}：{e}｜{network_hint(e)}" if "CERTIFICATE" in str(e) else f"{type(e).__name__}：{e}"
 
 
 def check_codex() -> dict:

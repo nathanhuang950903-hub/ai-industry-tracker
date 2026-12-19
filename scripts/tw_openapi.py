@@ -9,9 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import urllib.error
 import urllib.request
 
-from common import (UA, append_evidence_index, evidence_dir, force_utf8_stdio,
+from common import (network_hint, UA, append_evidence_index, evidence_dir, force_utf8_stdio,
                     now_iso, unique_path, write_json)
 
 DATASETS = {
@@ -73,13 +74,18 @@ def main() -> int:
             return 2
         url = f"{url}&date={args.date}"
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        status = r.status
-        try:
-            rows, _ = _to_rows(json.loads(r.read().decode("utf-8-sig")))
-        except ValueError as e:
-            print(f"{name}：{e}", file=sys.stderr)
-            return 1
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            status = r.status
+            try:
+                rows, _ = _to_rows(json.loads(r.read().decode("utf-8-sig")))
+            except ValueError as e:
+                print(f"{name}：{e}", file=sys.stderr)
+                return 1
+    except (urllib.error.URLError, OSError) as e:
+        print(f"{name}：讀不到官方資料。{network_hint(e)}", file=sys.stderr)
+        print("可以改讀公開資訊觀測站，或把這部分標〔無法查證〕。", file=sys.stderr)
+        return 3
 
     codes = {c.strip() for c in args.codes.split(",") if c.strip()}
     if codes:
